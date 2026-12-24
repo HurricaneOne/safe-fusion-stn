@@ -9,6 +9,7 @@ The problem
 Single-cell sequencing produces many false zeros (a gene was active but the reading missed it). Imputation fills these in, but must not corrupt genuine biological zeros. The two look identical in the data, so validation requires an independent source of truth. I built three such tests on a 20,000-cell CRISPR knockout dataset.
 
 What I did
+
 Built an end-to-end validation pipeline (Python, pandas, NumPy, scikit-learn) to benchmark the method against a deep-learning baseline across ~20,000 cells and ~18,000 genes, using CRISPR knockouts as biological ground truth.
 Caught and fixed a critical bug: a validation test was scoring data against itself because its ground-truth file had been generated from the labels it was meant to check. I traced the root cause, rebuilt the test from real protein measurements, and verified the fix three ways: 100% label agreement on 20,156 records, correct feature mapping, and reproduction of a known published biological result.
 Ran a confounder-controlled analysis on a separate dataset (10x PBMC Multiome, ~21,000 genes) to test whether a promising chromatin-accessibility signal was real or an artifact. It survived sequencing-depth and gene-identity controls, and I reported it as modest supporting evidence rather than overstating it.
