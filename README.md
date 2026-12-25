@@ -29,4 +29,4 @@ Python · pandas · NumPy · SciPy · scikit-learn · scanpy · anndata · scvi-
 
 Status
 
-Work in progress. Done: validation harness, cross-modal test rebuild, confounder analysis. Next: certifying knockout labels, remaining confounder checks, and integrating multiple evidence sources into one framework.
+Done: validation harness, cross-modal test rebuild, confounder analysis. Next: certifying knockout labels, remaining confounder checks, and integrating multiple evidence sources into one framework.
